@@ -58,8 +58,9 @@ export async function signup(req,res){
      res.cookie("jwt",token,{
       maxAge:7*24*60*60*1000,
       httpOnly:true, // prevent xss attacks
-      sameSite:"strict",// prevent csrf attacks
-      secure:process.env.NODE_ENV==="production"
+      // For cross-site cookies (frontend on a different origin), SameSite must be 'none' and secure true
+      sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
+      secure: process.env.NODE_ENV === "production",
      })
 
      res.status(201).json({success:true,user:newUser});
@@ -97,8 +98,9 @@ export async function login(req,res){
      res.cookie("jwt",token,{
       maxAge:7*24*60*60*1000,
       httpOnly:true, // prevent xss attacks
-      sameSite:"strict",// prevent csrf attacks
-      secure:process.env.NODE_ENV==="production"
+      // Allow cross-site cookie in production when frontend is on a different origin
+      sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
+      secure: process.env.NODE_ENV === "production",
      })
 
      res.status(200).json({success:true,user});

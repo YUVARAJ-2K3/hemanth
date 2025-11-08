@@ -17,9 +17,11 @@ console.log("server is running ");
 const app = express();
 const PORT = process.env.PORT
 
+// Allow the frontend origin to avoid CORS mismatches. Prefer an env var when available.
+const CLIENT_URL = process.env.CLIENT_URL || "https://hemanth-6b4e.onrender.com";
 app.use(cors({
-    origin: "https://hemanth-6b4e.onrender.com/",
-    credentials: true,
+  origin: CLIENT_URL,
+  credentials: true,
 }));
 
 
