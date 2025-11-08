@@ -18,7 +18,7 @@ const app = express();
 const PORT = process.env.PORT
 
 app.use(cors({
-    origin: "http://localhost:5173",
+    origin: "https://hemanth-6b4e.onrender.com/",
     credentials: true,
 }));
 
